@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Monster;
 
 class HomeController extends Controller
 {
@@ -28,6 +29,9 @@ class HomeController extends Controller
 
     public function home()
     {
-        return view('pages.home');
+        return view("pages.home", [
+            "randMonster" => Monster::all()->random(),
+            "threeLastMonsters" => Monster::orderBy('created_at', 'desc')->limit(3)->get()
+        ]);
     }
 }
