@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MonstersController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,4 +20,4 @@ Route::get(
     [HomeController::class, 'home']
 )->name('pages.home');
 
-// Route::get('/home', 'HomeController@index')->name('home');
+Route::get('/monsters', [MonstersController::class, "index"])->name('monsters.index');

@@ -5,9 +5,9 @@
         class="container mx-auto px-4 py-4 mb-16 flex justify-between items-center"
       >
         <div class="flex items-center">
-          <a href="#">
+          <a href="{{route("pages.home")}}">
             <img
-              src="images/Logo_RetroMonsters.png"
+              src="{{asset("images/Logo_RetroMonsters.png")}}"
               alt="RetroMonsters Logo"
               class="h-32 mr-3 absolute"
               style="top: -28px"
@@ -25,7 +25,7 @@
         <div class="hidden md:flex items-center">
           <a
             class="text-gray-300 hover:text-white px-3 py-2 hover:bg-gray-700"
-            href="#"
+            href="{{route("monsters.index")}}"
             >Monstres</a
           >
           <a
