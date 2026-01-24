@@ -58,4 +58,20 @@ class MonstersController extends Controller
         $types = MonsterType::get();
         return view('monsters.edit', compact('monster', 'types'));
     }
+
+    public function update(Request $request, Monster $monster)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'type' => 'required|exists:monster_types,id',
+        ]);
+
+        // correspondance entre le form et la colone de DB
+        $validated['type_id'] = $validated['type'];
+        unset($validated['type']);
+
+        $monster->update($validated);
+
+        return redirect()->route('monsters.show', ['monster' => $monster->id, 'name' => $monster->name]);
+    }
 }
