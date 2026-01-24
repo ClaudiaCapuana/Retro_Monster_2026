@@ -6,6 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Monster extends Model
 {
+    protected $fillable = [
+        'name',
+        'defense',
+        'pv',
+        'attack',
+        'type_id'
+    ];
+
     public function type()
     {
         return $this->belongsTo(MonsterType::class);

@@ -42,7 +42,7 @@ RetroMonsters
                 </p>
                 <div class="mb-4">
                   <strong class="text-white">Créateur:</strong>
-                  <span class="text-red-400">{{$randMonster->user->name}}</span>
+                  <span class="text-red-400">{{$randMonster->user?->name ?? "NULL"}}</span>
                 </div>
                 <div class="mb-4">
                   <div>
@@ -94,13 +94,13 @@ RetroMonsters
               <img
                 class="w-full h-48 object-cover rounded-t-lg"
                 src="{{asset("images/{$monster->image_url}") }}"
-                alt="AbyssalRevenant"
+                alt="{{$monster->name}}"
               />
               <div class="p-4">
                 <h3 class="text-xl font-bold">{{$monster->name}}</h3>
                 <h4 class="mb-2">
                   <a href="#" class="text-red-400 hover:underline"
-                    >{{$monster->user->name}}</a
+                    >{{$monster->user?->name ?? "NULL"}}</a
                   >
                 </h4>
                 <p class="text-gray-300 text-sm mb-2">
