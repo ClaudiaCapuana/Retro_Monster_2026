@@ -9,7 +9,8 @@
                 <h2 class="text-2xl font-bold mb-4 text-center creepster">
                   Ajouter un monstre
                 </h2>
-                <form class="space-y-6">
+                <form class="space-y-6" method="POST" action="{{route('monsters.store')}}" enctype="multipart/form-data">
+                    @csrf
                   <div>
                     <label for="name" class="block mb-1">Nom</label>
                     <input

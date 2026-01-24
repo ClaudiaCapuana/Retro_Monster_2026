@@ -25,3 +25,5 @@ Route::get('/monsters', [MonstersController::class, "index"])->name('monsters.in
 Route::get('/monsters/{monster}/{name}', [MonstersController::class, "show"])->name('monsters.show');
 
 Route::get('/monsters/create', [MonstersController::class, "create"])->name('monsters.create');
+
+Route::post('/monsters', [MonstersController::class, "store"])->name('monsters.store');
