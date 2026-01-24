@@ -31,3 +31,5 @@ Route::get('/monsters/{monster}/edit', [MonstersController::class, 'edit'])->nam
 Route::delete('/monsters/{monster}', [MonstersController::class, 'destroy'])->name('monsters.destroy');
 
 Route::get('/monsters/{monster}/{name}', [MonstersController::class, "show"])->name('monsters.show');
+
+Route::put('/monsters/{monster}', [MonstersController::class, 'update'])->name('monsters.update');

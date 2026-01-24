@@ -76,16 +76,26 @@ RetroMonsters - {{$monster->name}}
                         class="inline-block text-white bg-red-500 hover:bg-red-700 rounded-full px-4 py-2 transition-colors duration-300"
                         >Ajouter à mon deck</a
                       > -->
+                      <div class="flex">
                       <a
                         href="{{ route('monsters.edit', $monster) }}"
                         class="inline-block text-white bg-red-500 hover:bg-red-700 rounded-full px-4 py-2 transition-colors duration-300"
                         >Modifier</a
                       >
-                      <a
-                        href="monster.html"
+                      {{-- <a
+                        href="{{ route('monsters.destroy', $monster) }}"
                         class="inline-block text-white opacity-60 hover:opacity-100 rounded-full px-4 py-2 transition-colors duration-300"
                         >Supprimer</a
-                      >
+                      > --}}
+                      
+                      <form action="{{ route('monsters.destroy', $monster) }}" method="POST">
+                    @csrf
+                    @method('DELETE')
+                        <button type="submit" onclick="return confirm('Supprimer ce monstre ?')">
+                        Supprimer
+                        </button>
+                    </form>
+                    </div>
                     </div>
                   </div>
                 </div>

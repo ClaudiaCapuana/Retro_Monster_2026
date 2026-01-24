@@ -7,6 +7,7 @@ RetroMonsters
           <div
             class="bg-gray-700 rounded-lg shadow-lg monster-card"
             data-monster-type="{{$randMonster->type->name}}"
+            
           >
             <div class="md:flex">
               <!-- Image du monstre -->
@@ -87,10 +88,9 @@ RetroMonsters
             <!-- Monster Item -->
             @foreach($threeLastMonsters as $monster)
               
-            
             <article
               class="relative bg-gray-700 rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300 monster-card"
-              data-monster-type="{{$monster->type->name}}">
+              data-monster-type="{{$monster->type->name}}"> 
               <img
                 class="w-full h-48 object-cover rounded-t-lg"
                 src="{{asset("images/{$monster->image_url}") }}"
