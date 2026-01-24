@@ -33,15 +33,23 @@ class MonstersController extends Controller
             "type" => "required|exists:monster_types,id",
 
         ]);
-        // mettre une valeur par défaut dans les champs qui doivent être rempli
+        // correspondance entre le form et la colone de DB
         $validated['type_id'] = $validated['type'];
         unset($validated['type']);
+        // mettre une valeur par défaut dans les champs qui doivent être rempli
+
         $validated['pv'] = 100;
         $validated['attack'] = 100;
         $validated['defense'] = 100;
 
         Monster::create($validated);
 
+        return redirect()->route('monsters.index');
+    }
+
+    public function destroy(Monster $monster)
+    {
+        $monster->delete();
         return redirect()->route('monsters.index');
     }
 }

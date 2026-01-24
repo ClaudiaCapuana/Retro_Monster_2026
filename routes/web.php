@@ -27,3 +27,5 @@ Route::get('/monsters/{monster}/{name}', [MonstersController::class, "show"])->n
 Route::get('/monsters/create', [MonstersController::class, "create"])->name('monsters.create');
 
 Route::post('/monsters', [MonstersController::class, "store"])->name('monsters.store');
+
+Route::delete('/monsters/{monster}', [MonstersController::class, 'destroy'])->name('monsters.destroy');
