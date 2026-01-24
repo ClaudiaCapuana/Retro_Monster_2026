@@ -11,10 +11,10 @@ class Monster extends Model
         return $this->belongsTo(MonsterType::class);
     }
 
-    // public function rarety()
-    // {
-    //     return $this->belongsTo(Rarety::class);
-    // }
+    public function rarety()
+    {
+        return $this->belongsTo(Rarety::class);
+    }
 
     public function user()
     {

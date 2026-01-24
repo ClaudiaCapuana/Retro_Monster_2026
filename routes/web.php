@@ -21,3 +21,5 @@ Route::get(
 )->name('pages.home');
 
 Route::get('/monsters', [MonstersController::class, "index"])->name('monsters.index');
+
+Route::get('/monsters/{monster}/{name}', [MonstersController::class, "show"])->name('monsters.show');
