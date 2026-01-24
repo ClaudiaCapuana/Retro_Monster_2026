@@ -52,4 +52,10 @@ class MonstersController extends Controller
         $monster->delete();
         return redirect()->route('monsters.index');
     }
+
+    public function edit(Monster $monster)
+    {
+        $types = MonsterType::get();
+        return view('monsters.edit', compact('monster', 'types'));
+    }
 }
