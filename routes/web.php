@@ -22,10 +22,12 @@ Route::get(
 
 Route::get('/monsters', [MonstersController::class, "index"])->name('monsters.index');
 
-Route::get('/monsters/{monster}/{name}', [MonstersController::class, "show"])->name('monsters.show');
-
 Route::get('/monsters/create', [MonstersController::class, "create"])->name('monsters.create');
 
 Route::post('/monsters', [MonstersController::class, "store"])->name('monsters.store');
 
+Route::get('/monsters/{monster}/edit', [MonstersController::class, 'edit'])->name('monsters.edit');
+
 Route::delete('/monsters/{monster}', [MonstersController::class, 'destroy'])->name('monsters.destroy');
+
+Route::get('/monsters/{monster}/{name}', [MonstersController::class, "show"])->name('monsters.show');
