@@ -1,13 +1,16 @@
 @extends('layouts.templates.index')
-
+@section('title')
+    RetroMonsters - Liste des monstres
+@endsection
 @section('content')
+
     
        
 
         <!-- Section Derniers monstres -->
         <section class="mb-20">
           <h2 class="text-2xl font-bold mb-4 creepster">
-            Derniers monstres ajoutés
+            Liste des monstres
           </h2>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <!-- Monster Item -->
@@ -44,7 +47,7 @@
                 </div>
                 <div class="text-center">
                   <a
-                    href="#"
+                    href="{{route("monsters.show", ["monster"=>$monster->id,"name"=>$monster->name])}}"
                     class="inline-block text-white bg-red-500 hover:bg-red-700 rounded-full px-4 py-2 transition-colors duration-300"
                     >Plus de détails</a
                   >
