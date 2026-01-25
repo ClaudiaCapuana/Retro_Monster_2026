@@ -33,3 +33,5 @@ Route::delete('/monsters/{monster}', [MonstersController::class, 'destroy'])->na
 Route::get('/monsters/{monster}/{name}', [MonstersController::class, "show"])->name('monsters.show');
 
 Route::put('/monsters/{monster}', [MonstersController::class, 'update'])->name('monsters.update');
+
+Route::get('/recherche-texte', [MonstersController::class, 'search'])->name('monsters.search');

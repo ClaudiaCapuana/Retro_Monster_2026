@@ -11,10 +11,11 @@ class MonstersController extends Controller
 {
     public function index()
     {
-        return view("monsters.index", [
-            "monsters" => Monster::orderBy('id', 'desc')->take(9)->get()
-        ]);
+        $monsters = Monster::orderBy('created_at', 'desc')->paginate(9);
+
+        return view('monsters.index', compact('monsters'));
     }
+
     public function show(Monster $monster)
     {
         return view("monsters.show", compact("monster"));
@@ -73,5 +74,13 @@ class MonstersController extends Controller
         $monster->update($validated);
 
         return redirect()->route('monsters.show', ['monster' => $monster->id, 'name' => $monster->name]);
+    }
+
+    public function search(Request $request)
+    {
+        $monsters = Monster::where('name', 'like', '%' . $request->texte . '%')
+            ->orWhere('description', 'like', '%' . $request->texte . '%')
+            ->paginate(9);
+        return view('monsters.index', compact('monsters'));
     }
 }

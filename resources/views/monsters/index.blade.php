@@ -69,8 +69,11 @@
               </div>
             </article>
             @endforeach
+           
 
           </div>
         </section>
+         {{ $monsters->links() }}
+
      
 @endsection
